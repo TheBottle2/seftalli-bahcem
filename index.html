@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Şeftalli • Doğal Şeftali Ürünleri</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav>
+    <div class="container nav-content">
+      <a href="index.html" class="logo">🍑 Şeftalli</a>
+      
+      <div class="nav-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="products.html">Ürünler</a>
+        <a href="about.html">Hakkımızda</a>
+        <a href="contact.html">İletişim</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="btn btn-outline">Sepet</a>
+        <a href="profile.html" class="btn btn-outline" id="profile-link" style="display:none;">Profilim</a>
+        <a href="login.html" class="btn btn-primary" id="auth-btn">Giriş Yap</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Doğanın en tatlı<br>hediyesi şeftali</h1>
+      <p>Bahçeden sofranıza, özenle hazırlanmış doğal şeftali ürünleri.</p>
+      <a href="products.html" class="btn btn-primary">Ürünleri Keşfet →</a>
+    </div>
+  </section>
+
+  <!-- Kategoriler -->
+  <section class="categories">
+    <div class="container">
+      <h2 style="text-align:center; font-size:32px; margin-bottom:8px;">Kategoriler</h2>
+      <p style="text-align:center; color:#52525b;">Şeftalli ile yapılan her şey</p>
+      
+      <div class="category-grid">
+        <a href="products.html?cat=Taze Şeftali" class="category-card">
+          <div style="font-size:40px;">🍑</div>
+          <h3>Taze Şeftali</h3>
+        </a>
+        <a href="products.html?cat=Reçel & Marmelat" class="category-card">
+          <div style="font-size:40px;">🫙</div>
+          <h3>Reçel & Marmelat</h3>
+        </a>
+        <a href="products.html?cat=Kurutulmuş Meyve" class="category-card">
+          <div style="font-size:40px;">🥭</div>
+          <h3>Kurutulmuş Meyve</h3>
+        </a>
+        <a href="products.html?cat=Şeftali Çayı" class="category-card">
+          <div style="font-size:40px;">🍵</div>
+          <h3>Şeftali Çayı</h3>
+        </a>
+        <a href="products.html?cat=Şeftali Sirkesi" class="category-card">
+          <div style="font-size:40px;">🫙</div>
+          <h3>Şeftali Sirkesi</h3>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Öne Çıkanlar -->
+  <section class="products">
+    <div class="container">
+      <h2 style="text-align:center; font-size:32px; margin-bottom:32px;">Öne Çıkan Ürünler</h2>
+      
+      <div class="product-grid" id="featured-products">
+        <!-- JS ile doldurulacak -->
+      </div>
+      
+      <div style="text-align:center; margin-top:40px;">
+        <a href="products.html" class="btn btn-outline">Tüm Ürünleri Gör →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2025 Şeftalli • Web Tasarımı Satış ve Pazarlama Projesi
+    </div>
+  </footer>
+
+  <script src="js/db.js"></script>
+  <script>
+    // Öne çıkan ürünleri göster
+    function loadFeatured() {
+      const products = JSON.parse(localStorage.getItem("products"));
+      const container = document.getElementById("featured-products");
+      
+      // İlk 4 ürünü göster
+      const featured = products.slice(0, 4);
+      
+      featured.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+          <img src="${p.image}" class="product-image" alt="${p.name}">
+          <div class="product-info">
+            <div class="product-category">${p.category}</div>
+            <div class="product-name">${p.name}</div>
+            <div class="product-desc">${p.description}</div>
+            <div class="product-footer">
+              <div>
+                <span class="product-price">₺${p.price}</span>
+              </div>
+              <a href="products.html" class="btn btn-primary" style="padding:8px 18px; font-size:13px;">İncele</a>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Giriş durumu kontrolü
+    function checkAuth() {
+      const currentUser = localStorage.getItem("currentUser");
+      const authBtn = document.getElementById("auth-btn");
+      const profileLink = document.getElementById("profile-link");
+      
+      if (currentUser) {
+        authBtn.textContent = "Çıkış Yap";
+        authBtn.href = "#";
+        authBtn.onclick = () => {
+          localStorage.removeItem("currentUser");
+          location.reload();
+        };
+        profileLink.style.display = "inline-flex";
+      }
+    }
+
+    loadFeatured();
+    checkAuth();
+  </script>
+</body>
+</html>
